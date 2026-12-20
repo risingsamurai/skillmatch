@@ -8,6 +8,17 @@ from ai import gemini, AIError
 
 db.init()
 app = FastAPI(title="SkillMatch AI")
+
+
+@app.middleware("http")
+async def api_prefix(request, call_next):
+    # On Vercel the /api prefix may be stripped before reaching this service; restore it.
+    p = request.scope["path"]
+    if not p.startswith("/api"):
+        request.scope["path"] = "/api" + p
+    return await call_next(request)
+
+
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 STATUSES = ["to_apply", "applied", "shortlisted", "interview", "offer", "rejected"]
