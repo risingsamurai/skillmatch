@@ -1,0 +1,12 @@
+# secrets & local data (the SQLite DB stores the Gemini key)
+*.db
+.env
+.env.*
+# deps / build
+node_modules/
+frontend/dist/
+.venv/
+__pycache__/
+*.pyc
+.vercel
+.claude/
