@@ -1,5 +1,7 @@
 # SkillMatch AI — Gemini-controlled internship & job platform
 
+**🚀 Live demo: https://skillmatch-alpha-lake.vercel.app**
+
 Black, robot-hub UI (React + Vite) on a FastAPI + SQLite backend. **Gemini makes the decisions**:
 ranking, eligibility, skill gaps, resume parsing, listing ingestion, autopilot planning, and
 the ROBO command bar, which can act on the whole app (update profile, save/track jobs, open panels, run tools).
